@@ -91,7 +91,7 @@
         بياناتك. هذه السياسة تشرح كيف نتعامل مع بياناتك عند استخدامك للتطبيق
         على iOS و Android.
       </p>
-      <p class="meta">آخر تحديث: 23 مايو 2026</p>
+      <p class="meta">آخر تحديث: 19 ديسمبر 2026</p>
     </div>
 
     <div class="card">
@@ -110,21 +110,46 @@
         <li>على iOS: عبر <strong>Sign in with Apple</strong> — قد يُعطينا Apple إيميل مستعار للتحويل</li>
         <li>على Android: عبر <strong>Google Sign-In</strong> — نستلم اسم العرض والإيميل</li>
       </ul>
-      <p>تُخزَّن هذه البيانات في Firebase Authentication ولا تُشارك مع طرف ثالث.</p>
+      <p>تُخزَّن هذه البيانات في Firebase Authentication ولا تُباع ولا تُشارك مع طرف ثالث لأغراض إعلانية. ونستخدم معها:</p>
+      <ul>
+        <li><strong>معرّفاً عشوائياً للجهاز</strong> يولّده التطبيق (لا علاقة له بمعرّف الإعلانات)، نحفظه في Firestore مع وقت آخر تفعيل ونوع النظام، ليبقى حسابك نشطاً على جهاز واحد.</li>
+        <li><strong>معرّف حسابك</strong> (دون اسمك أو بريدك)، نرسله إلى RevenueCat لربط اشتراك Premium بحسابك.</li>
+      </ul>
 
       <h3>ج) بيانات تشخيصية وتحليلية</h3>
       <p>
         نستخدم <strong>Firebase Analytics</strong> و <strong>Crashlytics</strong>
-        لجمع بيانات مجهولة عن استخدام التطبيق وأخطاء التشغيل لتحسين الأداء.
-        لا تتضمّن هذه البيانات هويتك الشخصية.
+        لجمع بيانات عن استخدام التطبيق وأخطاء التشغيل لتحسين الأداء، منها نوع
+        الجهاز والشركة المصنّعة وإصدار النظام، وهل وصل الأذان في وقته.
+        لا تتضمّن هذه البيانات اسمك أو بريدك.
       </p>
 
       <h3>د) معرّف الإعلانات</h3>
+      <ul>
+        <li>
+          <strong>على iOS:</strong> إذا منحت إذن "تتبّع التطبيق" (App Tracking Transparency)،
+          يستخدم <strong>Google AdMob</strong> معرّف جهازك الإعلاني (IDFA)
+          لعرض إعلانات أكثر ملاءمة. يمكنك رفض هذا الإذن أو سحبه في أي وقت من
+          إعدادات نظام iOS.
+        </li>
+        <li>
+          <strong>على Android:</strong> يستخدم <strong>Google AdMob</strong> معرّف الإعلانات
+          في Android (Advertising ID) ويشاركه مع Google لعرض الإعلانات وقياسها ومنع
+          الاحتيال. يمكنك إعادة ضبط هذا المعرّف أو حذفه، أو إيقاف الإعلانات المخصّصة،
+          من إعدادات الإعلانات في جهازك.
+        </li>
+        <li>
+          <strong>في أوروبا والمملكة المتحدة وسويسرا:</strong> يعرض التطبيق نموذج موافقة
+          Google قبل طلب أي إعلان، وتستطيع تغيير اختيارك لاحقاً من إعدادات التطبيق.
+        </li>
+      </ul>
+      <p>لا يطلب التطبيق أي إعلان لمشتركي Premium.</p>
+
+      <h3>هـ) إشعارات الأذان</h3>
       <p>
-        إذا منحت إذن "تتبّع التطبيق" (App Tracking Transparency) على iOS،
-        يستخدم <strong>Google AdMob</strong> معرّف جهازك الإعلاني (IDFA)
-        لعرض إعلانات أكثر ملاءمة. يمكنك رفض هذا الإذن أو سحبه في أي وقت من
-        إعدادات نظام iOS.
+        على Android يستخدم التطبيق <strong>Firebase Cloud Messaging</strong> لإيقاظ
+        الأذان في وقته، فتُنشئ Google رمز إشعارات لجهازك. لا يرتبط هذا الرمز بحسابك
+        ولا بموقعك.
       </p>
     </div>
 
@@ -135,12 +160,13 @@
         <tbody>
           <tr><td>Firebase Auth</td><td>تسجيل دخول وحفظ المستخدم</td><td>Google</td></tr>
           <tr><td>Firebase Analytics</td><td>إحصاءات الاستخدام</td><td>Google</td></tr>
-          <tr><td>Firestore</td><td>تخزين المناسبات العامة</td><td>Google</td></tr>
+          <tr><td>Firebase Crashlytics</td><td>تقارير الأعطال</td><td>Google</td></tr>
+          <tr><td>Firebase Cloud Messaging</td><td>إشعارات إيقاظ الأذان (Android)</td><td>Google</td></tr>
+          <tr><td>Firestore</td><td>ربط حسابك بجهاز نشط واحد</td><td>Google</td></tr>
           <tr><td>Google AdMob</td><td>عرض الإعلانات</td><td>Google</td></tr>
           <tr><td>RevenueCat</td><td>إدارة الاشتراك المميز</td><td>RevenueCat</td></tr>
           <tr><td>Apple Maps</td><td>خريطة اتجاه القبلة (iOS)</td><td>Apple</td></tr>
           <tr><td>Google Maps</td><td>خريطة اتجاه القبلة (Android)</td><td>Google</td></tr>
-          <tr><td>Aladhan API</td><td>(احتياطي) لحساب المواقيت</td><td>Aladhan.com</td></tr>
         </tbody>
       </table>
       <p>كل خدمة تخضع لسياسة الخصوصية الخاصة بها.</p>
@@ -149,7 +175,7 @@
     <div class="card">
       <h2>4. التخزين المحلي</h2>
       <p>
-        نخزّن إعداداتك (المدينة، المؤذن المختار، الثيم، اللغة، تذكيرات المناسبات)
+        نخزّن إعداداتك (المدينة، المؤذن المختار، الثيم، اللغة)
         محلياً على جهازك فقط عبر <strong>AsyncStorage</strong>. لا ترسَل هذه
         البيانات إلى خوادمنا.
       </p>
@@ -210,7 +236,7 @@
         privacy and are committed to protecting your data. This policy explains
         how we handle your data when you use the App on iOS and Android.
       </p>
-      <p class="meta">Last updated: May 23, 2026</p>
+      <p class="meta">Last updated: December 19, 2026</p>
     </div>
 
     <div class="card">
@@ -229,21 +255,47 @@
         <li>On iOS: via <strong>Sign in with Apple</strong> — Apple may provide a relay email</li>
         <li>On Android: via <strong>Google Sign-In</strong> — we receive display name and email</li>
       </ul>
-      <p>This data is stored in Firebase Authentication and not shared with third parties.</p>
+      <p>This data is stored in Firebase Authentication and is not sold or shared with third parties for advertising. Along with it we use:</p>
+      <ul>
+        <li><strong>A random device ID</strong> that the App generates (unrelated to the advertising ID). We keep it in Firestore with the time it was last activated and the operating system, so your account stays active on one device.</li>
+        <li><strong>Your account ID</strong> (without your name or email), which we send to RevenueCat to link your Premium purchase to your account.</li>
+      </ul>
 
       <h3>c) Diagnostic & Analytics Data</h3>
       <p>
         We use <strong>Firebase Analytics</strong> and <strong>Crashlytics</strong>
-        to collect anonymous app usage and crash data to improve performance.
-        This data does not personally identify you.
+        to collect app usage and crash data to improve performance, including the
+        device model, manufacturer and operating system version, and whether the
+        adhan played on time. This data does not include your name or email.
       </p>
 
       <h3>d) Advertising Identifier</h3>
+      <ul>
+        <li>
+          <strong>On iOS:</strong> if you grant App Tracking Transparency permission,
+          <strong>Google AdMob</strong> uses your device's advertising identifier
+          (IDFA) to show more relevant ads. You can decline or revoke this
+          permission anytime from iOS system settings.
+        </li>
+        <li>
+          <strong>On Android:</strong> <strong>Google AdMob</strong> uses the Android
+          advertising ID and shares it with Google to show and measure ads and to
+          prevent fraud. You can reset or delete this ID, or turn off personalized
+          ads, from your device's ad settings.
+        </li>
+        <li>
+          <strong>In the EU, the UK and Switzerland:</strong> the App shows Google's
+          consent form before requesting any ad, and you can change your choice
+          later from the App's settings.
+        </li>
+      </ul>
+      <p>The App requests no ads for Premium users.</p>
+
+      <h3>e) Adhan Notifications</h3>
       <p>
-        If you grant App Tracking Transparency permission on iOS,
-        <strong>Google AdMob</strong> uses your device's advertising identifier
-        (IDFA) to show more relevant ads. You can decline or revoke this
-        permission anytime from iOS system settings.
+        On Android, the App uses <strong>Firebase Cloud Messaging</strong> to wake
+        the adhan on time, so Google creates a notification token for your device.
+        This token is not linked to your account or your location.
       </p>
     </div>
 
@@ -254,12 +306,13 @@
         <tbody>
           <tr><td>Firebase Auth</td><td>Login & user storage</td><td>Google</td></tr>
           <tr><td>Firebase Analytics</td><td>Usage statistics</td><td>Google</td></tr>
-          <tr><td>Firestore</td><td>Public occasions storage</td><td>Google</td></tr>
+          <tr><td>Firebase Crashlytics</td><td>Crash reports</td><td>Google</td></tr>
+          <tr><td>Firebase Cloud Messaging</td><td>Adhan wake-up notifications (Android)</td><td>Google</td></tr>
+          <tr><td>Firestore</td><td>Linking your account to one active device</td><td>Google</td></tr>
           <tr><td>Google AdMob</td><td>Ad serving</td><td>Google</td></tr>
           <tr><td>RevenueCat</td><td>Premium subscription management</td><td>RevenueCat</td></tr>
           <tr><td>Apple Maps</td><td>Qibla direction map (iOS)</td><td>Apple</td></tr>
           <tr><td>Google Maps</td><td>Qibla direction map (Android)</td><td>Google</td></tr>
-          <tr><td>Aladhan API</td><td>(Fallback) prayer time calculation</td><td>Aladhan.com</td></tr>
         </tbody>
       </table>
       <p>Each service is governed by its own privacy policy.</p>
@@ -268,8 +321,8 @@
     <div class="card">
       <h2>4. Local Storage</h2>
       <p>
-        We store your settings (city, selected muezzin, theme, language, custom
-        occasion reminders) locally on your device only via <strong>AsyncStorage</strong>.
+        We store your settings (city, selected muezzin, theme, language)
+        locally on your device only via <strong>AsyncStorage</strong>.
         This data is not transmitted to our servers.
       </p>
     </div>
