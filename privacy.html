@@ -100,9 +100,11 @@
       <h3>أ) بيانات الموقع</h3>
       <p>
         نطلب إذن الوصول إلى موقعك (<em>عند استخدام التطبيق فقط</em>) لحساب
-        مواقيت الصلاة الدقيقة واتجاه القبلة. يُحسب كل شيء محلياً على جهازك —
+        مواقيت الصلاة الدقيقة واتجاه القبلة. تُحسب المواقيت والقبلة محلياً على جهازك —
         <strong>لا نُرسل موقعك إلى خوادمنا</strong>.
-        لكن مكتبة <strong>Google AdMob</strong> تستنتج من عنوان IP موقعاً تقريبياً
+        ولعرض اسم مدينتك، تُرسَل إحداثيات موقعك إلى خدمة تحويل الإحداثيات إلى عنوان
+        في نظام جهازك (خدمة Apple على iOS، وخدمة Google عادةً على Android).
+        كما أن مكتبة <strong>Google AdMob</strong> تستنتج من عنوان IP موقعاً تقريبياً
         (على مستوى المدينة أو المنطقة) وتشاركه مع Google لعرض الإعلانات وقياسها ومنع الاحتيال.
       </p>
 
@@ -247,9 +249,11 @@
       <h3>a) Location Data</h3>
       <p>
         We request location access (<em>when in use only</em>) to compute accurate
-        prayer times and qibla direction. All calculations happen locally on
+        prayer times and qibla direction. Prayer times and qibla are calculated locally on
         your device — <strong>we do not transmit your location to our servers</strong>.
-        However, the <strong>Google AdMob</strong> library infers an approximate
+        To show the name of your city, your coordinates are sent to your device system's
+        geocoding service (Apple's on iOS, usually Google's on Android).
+        In addition, the <strong>Google AdMob</strong> library infers an approximate
         location (city or region level) from your IP address and shares it with
         Google to show and measure ads and to prevent fraud.
       </p>
